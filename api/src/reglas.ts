@@ -105,3 +105,35 @@ export function idDeRuta(valor: unknown, que: string): number {
   }
   return id;
 }
+
+export interface ConsultaProductos {
+  cooperativaId: number;
+  pagina: number;
+}
+
+/** Valida los query params de GET /api/productos: cooperativaId obligatorio y pagina opcional (>= 1). */
+export function validarConsultaProductos(query: unknown): ConsultaProductos {
+  const q = (typeof query === 'object' && query !== null ? query : {}) as Record<string, unknown>;
+
+  if (typeof q.cooperativaId !== 'string' || q.cooperativaId.trim() === '') {
+    throw new ErrorHttp(400, 'cooperativaId es obligatorio');
+  }
+  const cooperativaId = Number(q.cooperativaId);
+  if (!Number.isInteger(cooperativaId) || cooperativaId <= 0) {
+    throw new ErrorHttp(400, 'cooperativaId inválido');
+  }
+
+  let pagina = 1;
+  if (q.pagina !== undefined) {
+    if (typeof q.pagina !== 'string' || q.pagina.trim() === '') {
+      throw new ErrorHttp(400, 'pagina inválida');
+    }
+    const numeroPagina = Number(q.pagina);
+    if (!Number.isInteger(numeroPagina) || numeroPagina <= 0) {
+      throw new ErrorHttp(400, 'pagina inválida');
+    }
+    pagina = numeroPagina;
+  }
+
+  return { cooperativaId, pagina };
+}

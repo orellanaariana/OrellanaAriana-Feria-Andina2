@@ -1,11 +1,13 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
 import { ErrorHttp } from '../errores.js';
-import { idDeRuta, validarProducto } from '../reglas.js';
+import { idDeRuta, validarConsultaProductos, validarProducto } from '../reglas.js';
 import { cooperativaActual, requiereUsuario } from '../sesion.js';
 import type { Producto } from '../tipos.js';
 
 export const productosRouter = Router();
+
+const TAMANO_PAGINA = 20;
 
 interface FilaProducto {
   id: number;
@@ -29,22 +31,14 @@ function aProducto(f: FilaProducto): Producto {
   };
 }
 
-// GET /api/productos?cooperativaId=1
+// GET /api/productos?cooperativaId=1&pagina=1
 productosRouter.get('/', async (req, res) => {
-  const filtro = req.query.cooperativaId;
-  if (filtro !== undefined) {
-    const cooperativaId = Number(filtro);
-    if (!Number.isInteger(cooperativaId) || cooperativaId <= 0) {
-      throw new ErrorHttp(400, 'cooperativaId inválido');
-    }
-    const { rows } = await pool.query<FilaProducto>(
-      `SELECT ${COLUMNAS} FROM productos WHERE activo AND cooperativa_id = $1 ORDER BY id`,
-      [cooperativaId],
-    );
-    res.json(rows.map(aProducto));
-    return;
-  }
-  const { rows } = await pool.query<FilaProducto>(`SELECT ${COLUMNAS} FROM productos WHERE activo ORDER BY id`);
+  const { cooperativaId, pagina } = validarConsultaProductos(req.query);
+  const desplazamiento = (pagina - 1) * TAMANO_PAGINA;
+  const { rows } = await pool.query<FilaProducto>(
+    `SELECT ${COLUMNAS} FROM productos WHERE activo AND cooperativa_id = $1 ORDER BY id LIMIT $2 OFFSET $3`,
+    [cooperativaId, TAMANO_PAGINA, desplazamiento],
+  );
   res.json(rows.map(aProducto));
 });
 

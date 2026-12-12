@@ -27,11 +27,23 @@ describe.skipIf(!urlTest)('API (integración)', () => {
   const ELENA = '2'; // cooperativa 2
   const JUAN = '3'; // comprador
 
-  it('GET /api/productos lista solo activos', async () => {
-    const r = await request(app).get('/api/productos');
+  it('GET /api/productos filtra por cooperativaId, pagina de a 20 y valida errores 400', async () => {
+    const r = await request(app).get('/api/productos?cooperativaId=1&pagina=1');
     expect(r.status).toBe(200);
-    expect(r.body).toHaveLength(5);
+    expect(r.body).toHaveLength(3);
     expect(r.body[0]).toEqual({ id: 1, cooperativaId: 1, nombre: 'Dulce de cayote', descripcion: 'Frasco 450 g', precio: 3500, stock: 20 });
+
+    const paginaDos = await request(app).get('/api/productos?cooperativaId=1&pagina=2');
+    expect(paginaDos.status).toBe(200);
+    expect(paginaDos.body).toEqual([]);
+
+    const sinCoop = await request(app).get('/api/productos');
+    expect(sinCoop.status).toBe(400);
+    expect(typeof sinCoop.body.error).toBe('string');
+
+    const paginaInvalida = await request(app).get('/api/productos?cooperativaId=1&pagina=0');
+    expect(paginaInvalida.status).toBe(400);
+    expect(typeof paginaInvalida.body.error).toBe('string');
   });
 
   it('POST /api/login', async () => {

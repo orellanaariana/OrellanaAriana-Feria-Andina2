@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ErrorHttp } from '../src/errores.js';
-import { calcularTotal, siguienteEstado, validarCambioDeEstado, validarItems, validarProducto } from '../src/reglas.js';
+import { calcularTotal, siguienteEstado, validarCambioDeEstado, validarConsultaProductos, validarItems, validarProducto } from '../src/reglas.js';
 
 function statusDe(fn: () => unknown): number | undefined {
   try {
@@ -96,5 +96,28 @@ describe('validarProducto', () => {
   });
   it('edición vacía → 400', () => {
     expect(statusDe(() => validarProducto({}, false))).toBe(400);
+  });
+});
+
+describe('validarConsultaProductos', () => {
+  it('acepta cooperativaId válido y usa pagina 1 por defecto', () => {
+    expect(validarConsultaProductos({ cooperativaId: '2' })).toEqual({ cooperativaId: 2, pagina: 1 });
+    expect(validarConsultaProductos({ cooperativaId: '1', pagina: '3' })).toEqual({ cooperativaId: 1, pagina: 3 });
+  });
+
+  it.each([
+    [{}],
+    [{ cooperativaId: '' }],
+    [{ cooperativaId: '0' }],
+    [{ cooperativaId: '-1' }],
+    [{ cooperativaId: '1.5' }],
+    [{ cooperativaId: 'abc' }],
+    [{ cooperativaId: '1', pagina: '0' }],
+    [{ cooperativaId: '1', pagina: '-2' }],
+    [{ cooperativaId: '1', pagina: '1.5' }],
+    [{ cooperativaId: '1', pagina: 'dos' }],
+    [{ cooperativaId: '1', pagina: '' }],
+  ])('rechaza consulta inválida %j → 400', (query) => {
+    expect(statusDe(() => validarConsultaProductos(query))).toBe(400);
   });
 });
