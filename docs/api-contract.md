@@ -150,7 +150,7 @@ En la API, las rutas se montan con el prefijo: `app.use('/api/productos', produc
 |---|---|---|---|
 | GET | `/api/usuarios` | todos (sin login) | 200 |
 | POST | `/api/login` | todos (sin login) | 200, 400, 404 |
-| GET | `/api/productos` | todos | 200 |
+| GET | `/api/productos?cooperativaId=1&pagina=1` | todos | 200, 400 |
 | GET | `/api/productos/:id` | todos | 200, 404 |
 | POST | `/api/productos` | cooperativa | 201, 400, 401, 403 |
 | PUT | `/api/productos/:id` | cooperativa (dueña) | 200, 400, 401, 403, 404 |
@@ -182,13 +182,15 @@ En la API, las rutas se montan con el prefijo: `app.use('/api/productos', produc
 ```
 El front guarda el usuario (en Redux) y desde ahí manda `X-Usuario-Id: 1`.
 
-#### `GET /api/productos`
-Devuelve solo `activo = true`. Filtro opcional: `?cooperativaId=1`.
+#### `GET /api/productos?cooperativaId=1&pagina=1`
+Devuelve solo `activo = true`, filtrado por `cooperativaId` (**obligatorio**) y paginado de a 20 resultados (`pagina` opcional, por defecto `1`).
 ```json
 // 200
 [
   { "id": 1, "cooperativaId": 1, "nombre": "Dulce de cayote", "descripcion": "Frasco 450 g", "precio": 3500, "stock": 20 }
 ]
+// 400
+{ "error": "cooperativaId es obligatorio" }
 ```
 
 #### `POST /api/productos` (cooperativa)

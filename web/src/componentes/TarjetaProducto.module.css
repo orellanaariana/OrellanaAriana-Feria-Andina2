@@ -1,0 +1,41 @@
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+.tarjeta button {
+  margin-top: auto;
+}
+
+.etiqueta {
+  color: var(--acento-oscuro);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.descripcion {
+  color: var(--suave);
+}
+
+.precio {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.stock {
+  font-size: 0.85rem;
+  color: var(--verde);
+}
+
+.agotado {
+  color: var(--rojo);
+}

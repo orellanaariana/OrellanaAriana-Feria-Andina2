@@ -76,16 +76,21 @@ paths:
   /api/productos:
     get:
       tags: [Productos]
-      summary: Catálogo de productos activos (público)
+      summary: Catálogo de productos activos por cooperativa (público, paginado de a 20)
       parameters:
         - name: cooperativaId
           in: query
-          required: false
-          description: Filtra por cooperativa
+          required: true
+          description: Filtra por cooperativa (obligatorio)
           schema: { type: integer, minimum: 1 }
+        - name: pagina
+          in: query
+          required: false
+          description: Número de página (tamaño fijo 20, por defecto 1)
+          schema: { type: integer, minimum: 1, default: 1 }
       responses:
         '200':
-          description: Productos activos, ordenados por id
+          description: Productos activos de la cooperativa, ordenados por id (hasta 20 por página)
           content:
             application/json:
               schema:

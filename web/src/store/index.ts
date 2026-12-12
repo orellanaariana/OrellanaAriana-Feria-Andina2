@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import carrito from './carritoSlice';
-import productos from './productosSlice';
+import catalogo from './catalogoSlice';
 import sesion from './sesionSlice';
 
 export const store = configureStore({
-  reducer: { sesion, carrito, productos },
+  reducer: { sesion, carrito, catalogo },
 });
 
 export type EstadoApp = ReturnType<typeof store.getState>;

@@ -3,7 +3,7 @@ import { api } from '../api';
 import { enPesos, nombreCooperativa } from '../formato';
 import { useAppDispatch, useAppSelector } from '../store';
 import { cambiarCantidad, totalCarrito, vaciar } from '../store/carritoSlice';
-import { cargarProductos } from '../store/productosSlice';
+import { cargarCatalogo } from '../store/catalogoSlice';
 
 export default function Carrito({ alConfirmar }: { alConfirmar: () => void }) {
   const dispatch = useAppDispatch();
@@ -18,11 +18,12 @@ export default function Carrito({ alConfirmar }: { alConfirmar: () => void }) {
   async function confirmar() {
     setEnviando(true);
     setError(null);
+    const coopId = items[0]?.producto.cooperativaId;
     try {
       // Solo mandamos productoId y cantidad: el precio y el total los calcula el back.
       await api.crearPedido(items.map((i) => ({ productoId: i.producto.id, cantidad: i.cantidad })));
       dispatch(vaciar());
-      void dispatch(cargarProductos()); // el stock cambió
+      if (coopId !== undefined) void dispatch(cargarCatalogo({ cooperativaId: coopId, pagina: 1 })); // el stock cambió
       alConfirmar();
     } catch (e) {
       setError((e as Error).message);

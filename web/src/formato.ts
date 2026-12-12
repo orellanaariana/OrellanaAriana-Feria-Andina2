@@ -9,10 +9,15 @@ export function fecha(iso: string): string {
 }
 
 // Provisorio: la API todavía no tiene GET /api/cooperativas (ver README, tareas pendientes).
-const COOPERATIVAS: Record<number, string> = {
+export const COOPERATIVAS: Record<number, string> = {
   1: 'Manos de la Quebrada',
   2: 'Tejedoras de la Puna',
 };
+
+export const LISTA_COOPERATIVAS = Object.entries(COOPERATIVAS).map(([id, nombre]) => ({
+  id: Number(id),
+  nombre,
+}));
 
 export function nombreCooperativa(id: number): string {
   return COOPERATIVAS[id] ?? `Cooperativa ${id}`;

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { enPesos } from '../formato';
 import { useAppDispatch, useAppSelector } from '../store';
-import { cargarProductos } from '../store/productosSlice';
+import { cargarCatalogo } from '../store/catalogoSlice';
 import type { Producto } from '../tipos';
 
 interface Formulario {
@@ -17,14 +17,16 @@ const VACIO: Formulario = { nombre: '', descripcion: '', precio: '', stock: '' }
 export default function ProductosCooperativa() {
   const dispatch = useAppDispatch();
   const cooperativaId = useAppSelector((e) => e.sesion.usuario?.cooperativaId);
-  const { lista, error: errorCarga } = useAppSelector((e) => e.productos);
+  const { lista, error: errorCarga } = useAppSelector((e) => e.catalogo);
   const [form, setForm] = useState<Formulario>(VACIO);
   const [editando, setEditando] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    void dispatch(cargarProductos());
-  }, [dispatch]);
+    if (cooperativaId) {
+      void dispatch(cargarCatalogo({ cooperativaId, pagina: 1 }));
+    }
+  }, [dispatch, cooperativaId]);
 
   const mios = lista.filter((p) => p.cooperativaId === cooperativaId);
 
@@ -54,7 +56,7 @@ export default function ProductosCooperativa() {
       if (editando === null) await api.crearProducto(datos);
       else await api.editarProducto(editando, datos);
       cancelar();
-      void dispatch(cargarProductos());
+      if (cooperativaId) void dispatch(cargarCatalogo({ cooperativaId, pagina: 1 }));
     } catch (err) {
       setError((err as Error).message);
     }
@@ -65,7 +67,7 @@ export default function ProductosCooperativa() {
     try {
       await api.borrarProducto(p.id);
       if (editando === p.id) cancelar();
-      void dispatch(cargarProductos());
+      if (cooperativaId) void dispatch(cargarCatalogo({ cooperativaId, pagina: 1 }));
     } catch (err) {
       setError((err as Error).message);
     }
