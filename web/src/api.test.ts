@@ -16,7 +16,7 @@ describe('api.productos', () => {
     await api.productos(2, 3, '  dulce & cayote  ');
 
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/productos?cooperativaId=2&pagina=3&buscar=texto-incorrecto',
+      '/api/productos?cooperativaId=2&pagina=3&buscar=dulce+%26+cayote',
       expect.objectContaining({ method: 'GET' }),
     );
   });
