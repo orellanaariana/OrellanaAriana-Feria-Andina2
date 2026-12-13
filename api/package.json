@@ -8,7 +8,8 @@
     "start": "tsx src/index.ts",
     "db:reset": "tsx scripts/reset-db.ts",
     "test": "vitest run",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "check": "npm run lint && npm test"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

@@ -36,13 +36,13 @@ Aplicación web para que las cooperativas de productores y artesanos de la Quebr
 Necesitás **Node 22 o más** (`node -v` para ver tu versión) y **PostgreSQL 14 o más** instalados.
 
 ```bash
-git clone https://github.com/CatyLap/FeriaAndina-Integrador.git
-cd FeriaAndina-Integrador
+git clone https://github.com/orellanaariana/OrellanaAriana-Feria-Andina2.git
+cd OrellanaAriana-Feria-Andina2
 
 # 1. API
 cd api
 npm install
-cp .env.example .env        # y poné la contraseña de tu PostgreSQL en DATABASE_URL
+cp .env.example .env        # en Windows CMD: copy .env.example .env; poné la contraseña de tu PostgreSQL en DATABASE_URL
 npm run db:reset            # crea la base feria_andina con datos de prueba
 npm run dev                 # API en http://localhost:3000/api
 
@@ -57,8 +57,8 @@ npm run dev                 # abrir http://localhost:5173
 ## Tests
 
 ```bash
-cd api && npm test     # reglas de negocio
-cd web && npm test     # carrito (Redux)
+cd api && npm run check   # lint (tsc) + reglas de negocio y endpoint /api/productos (Supertest)
+cd web && npm run check   # lint (tsc) + carrito, catálogo (Redux) y TarjetaProducto (Testing Library)
 ```
 
 Los tests de integración de la API (`api/tests/api.test.ts`) corren solo si definís `TEST_DATABASE_URL` con una base **distinta** a la de la demo, porque la borran:
