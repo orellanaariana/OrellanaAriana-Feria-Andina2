@@ -109,9 +109,10 @@ export function idDeRuta(valor: unknown, que: string): number {
 export interface ConsultaProductos {
   cooperativaId: number;
   pagina: number;
+  buscar?: string;
 }
 
-/** Valida los query params de GET /api/productos: cooperativaId obligatorio y pagina opcional (>= 1). */
+/** Valida los query params de GET /api/productos. */
 export function validarConsultaProductos(query: unknown): ConsultaProductos {
   const q = (typeof query === 'object' && query !== null ? query : {}) as Record<string, unknown>;
 
@@ -135,5 +136,17 @@ export function validarConsultaProductos(query: unknown): ConsultaProductos {
     pagina = numeroPagina;
   }
 
-  return { cooperativaId, pagina };
+  let buscar: string | undefined;
+  if (q.buscar !== undefined) {
+    if (typeof q.buscar !== 'string' || q.buscar.length > 100) {
+      throw new ErrorHttp(400, 'buscar inválido');
+    }
+    const termino = q.buscar.trim();
+    if (termino.length > 100) {
+      throw new ErrorHttp(400, 'buscar inválido');
+    }
+    if (termino !== '') buscar = termino;
+  }
+
+  return { cooperativaId, pagina, ...(buscar === undefined ? {} : { buscar }) };
 }

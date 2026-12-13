@@ -11,6 +11,12 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 - Biblioteca de prompts del equipo como skills en `.agents/skills/`.
 - `AGENTS.md` con las reglas del proyecto para los agentes de IA.
 
+## [1.1.0] - 2026-12-13
+
+### Agregado
+- Búsqueda opcional por nombre en el catálogo, sin distinguir mayúsculas/minúsculas y compatible con paginación.
+- Parámetro `buscar` documentado en el contrato de API v1.1.0 y en OpenAPI.
+
 ## [1.0.0] - 2026-12-02
 
 Primera versión del MVP, generada con IA y probada de punta a punta el 02/12. Subida a este repo el 04/12 por partes: base y front (Caty), API y base de datos (Ari), tests, CI y documentación (Mari).

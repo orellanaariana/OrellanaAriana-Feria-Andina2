@@ -33,11 +33,14 @@ function aProducto(f: FilaProducto): Producto {
 
 // GET /api/productos?cooperativaId=1&pagina=1
 productosRouter.get('/', async (req, res) => {
-  const { cooperativaId, pagina } = validarConsultaProductos(req.query);
+  const { cooperativaId, pagina, buscar } = validarConsultaProductos(req.query);
   const desplazamiento = (pagina - 1) * TAMANO_PAGINA;
+  const patronBusqueda = buscar === undefined ? null : `%${buscar.replace(/[!%_]/g, '!$&')}%`;
   const { rows } = await pool.query<FilaProducto>(
-    `SELECT ${COLUMNAS} FROM productos WHERE activo AND cooperativa_id = $1 ORDER BY id LIMIT $2 OFFSET $3`,
-    [cooperativaId, TAMANO_PAGINA, desplazamiento],
+    `SELECT ${COLUMNAS} FROM productos
+     WHERE activo AND cooperativa_id = $1 AND ($4::text IS NULL OR nombre ILIKE $4 ESCAPE '!')
+     ORDER BY id LIMIT $2 OFFSET $3`,
+    [cooperativaId, TAMANO_PAGINA, desplazamiento, patronBusqueda],
   );
   res.json(rows.map(aProducto));
 });

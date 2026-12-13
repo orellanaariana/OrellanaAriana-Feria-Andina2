@@ -49,7 +49,20 @@ describe('GET /api/productos (Supertest)', () => {
     expect(sql).toContain('SELECT id, cooperativa_id, nombre, descripcion, precio, stock FROM productos');
     expect(sql).toContain('cooperativa_id = $1');
     expect(sql).toContain('LIMIT $2 OFFSET $3');
-    expect(params).toEqual([1, 20, 20]);
+    expect(params).toEqual([1, 20, 20, null]);
+  });
+
+  it('filtra por nombre sin distinguir mayúsculas y trata comodines como texto', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const respuesta = await request(app)
+      .get('/api/productos')
+      .query({ cooperativaId: 1, buscar: ' cayote_%! ' });
+
+    expect(respuesta.status).toBe(200);
+    const [sql, params] = queryMock.mock.calls[0] as [string, unknown[]];
+    expect(sql).toContain("nombre ILIKE $4 ESCAPE '!'");
+    expect(params).toEqual([1, 20, 0, '%cayote!_!%!!%']);
   });
 
   it('responde 400 con { error } cuando falta cooperativaId', async () => {
@@ -60,7 +73,7 @@ describe('GET /api/productos (Supertest)', () => {
     expect(queryMock).not.toHaveBeenCalled();
   });
 
-  it('responde 400 con { error } cuando cooperativaId o pagina son inválidos', async () => {
+  it('responde 400 con { error } cuando cooperativaId, pagina o buscar son inválidos', async () => {
     const coopInvalida = await request(app).get('/api/productos?cooperativaId=abc');
     expect(coopInvalida.status).toBe(400);
     expect(coopInvalida.body).toEqual({ error: 'cooperativaId inválido' });
@@ -68,6 +81,12 @@ describe('GET /api/productos (Supertest)', () => {
     const paginaCero = await request(app).get('/api/productos?cooperativaId=1&pagina=0');
     expect(paginaCero.status).toBe(400);
     expect(paginaCero.body).toEqual({ error: 'pagina inválida' });
+
+    const busquedaLarga = await request(app)
+      .get('/api/productos')
+      .query({ cooperativaId: 1, buscar: 'a'.repeat(101) });
+    expect(busquedaLarga.status).toBe(400);
+    expect(busquedaLarga.body).toEqual({ error: 'buscar inválido' });
 
     expect(queryMock).not.toHaveBeenCalled();
   });

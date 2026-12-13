@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { LISTA_COOPERATIVAS } from '../formato';
 import { useAppDispatch, useAppSelector } from '../store';
 import { agregar } from '../store/carritoSlice';
@@ -14,14 +14,22 @@ export default function Catalogo({ alIrAlCarrito }: { alIrAlCarrito: () => void 
   const { items, aviso } = useAppSelector((e) => e.carrito);
   const [cooperativaId, setCooperativaId] = useState<number>(LISTA_COOPERATIVAS[0]?.id ?? 1);
   const [pagina, setPagina] = useState<number>(1);
+  const [textoBusqueda, setTextoBusqueda] = useState('');
+  const [buscar, setBuscar] = useState('');
 
   useEffect(() => {
-    void dispatch(cargarCatalogo({ cooperativaId, pagina }));
-  }, [dispatch, cooperativaId, pagina]);
+    void dispatch(cargarCatalogo({ cooperativaId, pagina, buscar }));
+  }, [dispatch, cooperativaId, pagina, buscar]);
 
   function cambiarCooperativa(nuevoId: number) {
     setCooperativaId(nuevoId);
     setPagina(1);
+  }
+
+  function enviarBusqueda(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPagina(1);
+    setBuscar(textoBusqueda.trim());
   }
 
   return (
@@ -35,11 +43,24 @@ export default function Catalogo({ alIrAlCarrito }: { alIrAlCarrito: () => void 
             ))}
           </select>
         </label>
+        <form className={estilos.busqueda} onSubmit={enviarBusqueda}>
+          <label>
+            Buscar productos{' '}
+            <input
+              type="search"
+              value={textoBusqueda}
+              onChange={(e) => setTextoBusqueda(e.target.value)}
+              maxLength={100}
+            />
+          </label>
+          <button type="submit">Buscar</button>
+        </form>
         {items.length > 0 && <button onClick={alIrAlCarrito}>Ver carrito ({items.length})</button>}
       </div>
       {aviso && <p className={estilos.aviso}>{aviso}</p>}
       {error && <p className={estilos.error}>{error}</p>}
       {cargando && lista.length === 0 && <p className={estilos.suave}>Cargando…</p>}
+      {!cargando && !error && lista.length === 0 && <p className={estilos.suave}>No se encontraron productos.</p>}
       <div className={estilos.grilla}>
         {lista.map((p) => {
           const enCarrito = items.find((i) => i.producto.id === p.id)?.cantidad ?? 0;

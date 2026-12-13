@@ -7,6 +7,12 @@
   flex-wrap: wrap;
 }
 
+.busqueda {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+
 .grilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

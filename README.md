@@ -5,7 +5,7 @@ Aplicación web para que las cooperativas de productores y artesanos de la Quebr
 **Qué se puede hacer (MVP):**
 
 - Entrar como **cooperativa** o como **comprador** (selector de usuarios, sin contraseña).
-- **Comprador:** ver el catálogo, armar un carrito (de una sola cooperativa), confirmar el pedido y ver sus pedidos.
+- **Comprador:** buscar productos por nombre, ver el catálogo, armar un carrito (de una sola cooperativa), confirmar el pedido y ver sus pedidos.
 - **Cooperativa:** alta, edición y baja de productos con stock; ver sus pedidos y pasarlos de `recibido` → `preparado` → `entregado`; ver ventas por producto y por mes.
 
 ## Stack
@@ -22,7 +22,7 @@ Aplicación web para que las cooperativas de productores y artesanos de la Quebr
 
 | Archivo | Qué tiene |
 |---|---|
-| [`docs/api-contract.md`](docs/api-contract.md) | Contrato entre el front y el back (v1.0) |
+| [`docs/api-contract.md`](docs/api-contract.md) | Contrato entre el front y el back (v1.1.0) |
 | [`docs/openapi.yaml`](docs/openapi.yaml) | La API en formato OpenAPI 3 (se puede abrir en [editor.swagger.io](https://editor.swagger.io)) |
 | [`docs/plan.md`](docs/plan.md) | Plan, roles, alcance y cronograma |
 | [`CHANGELOG.md`](CHANGELOG.md) | Cambios por versión |

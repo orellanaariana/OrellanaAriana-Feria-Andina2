@@ -13,11 +13,12 @@ const estadoInicial: EstadoCatalogo = { lista: [], cargando: false, error: null 
 export interface ParametrosCatalogo {
   cooperativaId: number;
   pagina?: number;
+  buscar?: string;
 }
 
 export const cargarCatalogo = createAsyncThunk(
   'catalogo/cargar',
-  ({ cooperativaId, pagina = 1 }: ParametrosCatalogo) => api.productos(cooperativaId, pagina),
+  ({ cooperativaId, pagina = 1, buscar }: ParametrosCatalogo) => api.productos(cooperativaId, pagina, buscar),
 );
 
 const catalogoSlice = createSlice({
