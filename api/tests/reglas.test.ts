@@ -105,6 +105,16 @@ describe('validarConsultaProductos', () => {
     expect(validarConsultaProductos({ cooperativaId: '1', pagina: '3' })).toEqual({ cooperativaId: 1, pagina: 3 });
   });
 
+  it('recorta el término de búsqueda opcional e ignora el término vacío', () => {
+    expect(validarConsultaProductos({ cooperativaId: '1', buscar: '  cayote  ' })).toEqual({
+      cooperativaId: 1,
+      pagina: 1,
+      buscar: 'cayote',
+    });
+    expect(validarConsultaProductos({ cooperativaId: '1', buscar: '   ' })).toEqual({ cooperativaId: 1, pagina: 1 });
+    expect(validarConsultaProductos({ cooperativaId: '1', buscar: 'a'.repeat(100) }).buscar).toHaveLength(100);
+  });
+
   it.each([
     [{}],
     [{ cooperativaId: '' }],
@@ -117,6 +127,8 @@ describe('validarConsultaProductos', () => {
     [{ cooperativaId: '1', pagina: '1.5' }],
     [{ cooperativaId: '1', pagina: 'dos' }],
     [{ cooperativaId: '1', pagina: '' }],
+    [{ cooperativaId: '1', buscar: 123 }],
+    [{ cooperativaId: '1', buscar: 'a'.repeat(101) }],
   ])('rechaza consulta inválida %j → 400', (query) => {
     expect(statusDe(() => validarConsultaProductos(query))).toBe(400);
   });

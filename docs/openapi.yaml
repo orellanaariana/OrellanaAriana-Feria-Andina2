@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Feria Andina API
-  version: 1.0.0
+  version: 1.1.0
   description: |
     API del MVP de Feria Andina (proyecto integrador). Coincide con `api/src/app.ts` y `api/src/rutas/*.ts`
-    y con el contrato `docs/api-contract.md` v1.0.
+    y con el contrato `docs/api-contract.md` v1.1.0.
 
     **Sesión del MVP:** no hay contraseña. Después de `POST /api/login`, el front manda el id del usuario
     en el header `X-Usuario-Id`. No es seguro; es una simplificación consciente para la demo.
@@ -76,7 +76,7 @@ paths:
   /api/productos:
     get:
       tags: [Productos]
-      summary: Catálogo de productos activos por cooperativa (público, paginado de a 20)
+      summary: Catálogo de productos activos por cooperativa (público, filtrable y paginado de a 20)
       parameters:
         - name: cooperativaId
           in: query
@@ -88,9 +88,14 @@ paths:
           required: false
           description: Número de página (tamaño fijo 20, por defecto 1)
           schema: { type: integer, minimum: 1, default: 1 }
+        - name: buscar
+          in: query
+          required: false
+          description: Coincidencia parcial sin distinguir mayúsculas/minúsculas en el nombre; espacios externos ignorados
+          schema: { type: string, maxLength: 100 }
       responses:
         '200':
-          description: Productos activos de la cooperativa, ordenados por id (hasta 20 por página)
+          description: Productos activos de la cooperativa que coinciden con la búsqueda, ordenados por id (hasta 20 por página)
           content:
             application/json:
               schema:

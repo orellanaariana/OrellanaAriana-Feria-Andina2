@@ -30,8 +30,11 @@ async function pedir<T>(ruta: string, metodo = 'GET', body?: unknown): Promise<T
 export const api = {
   usuarios: () => pedir<Usuario[]>('/usuarios'),
   login: (id: number) => pedir<Usuario>('/login', 'POST', { usuarioId: id }),
-  productos: (cooperativaId: number, pagina = 1) =>
-    pedir<Producto[]>(`/productos?cooperativaId=${cooperativaId}&pagina=${pagina}`),
+  productos: (cooperativaId: number, pagina = 1, buscar?: string) => {
+    const parametros = new URLSearchParams({ cooperativaId: String(cooperativaId), pagina: String(pagina) });
+    if (buscar?.trim()) parametros.set('buscar', buscar.trim());
+    return pedir<Producto[]>(`/productos?${parametros.toString()}`);
+  },
   crearProducto: (p: ProductoNuevo) => pedir<Producto>('/productos', 'POST', p),
   editarProducto: (id: number, p: Partial<ProductoNuevo>) => pedir<Producto>(`/productos/${id}`, 'PUT', p),
   borrarProducto: (id: number) => pedir<{ id: number }>(`/productos/${id}`, 'DELETE'),

@@ -1,6 +1,6 @@
-# Contrato de la API y base de datos · Feria Andina (v1.0, acordado el 02/12)
+# Contrato de la API y base de datos · Feria Andina (v1.1.0)
 
-> Versión 1.0, acordada por los tres el 02/12. Va a `docs/api-contract.md` en el repo del equipo. Cualquier cambio se avisa a los tres antes de tocar el código.
+> Versión 1.1.0, actualizada el 13/12/2026. Agrega búsqueda opcional por nombre en el catálogo, compatible con el contrato v1.0. Cualquier cambio se avisa a los tres antes de tocar el código.
 
 ## Resumen para el equipo
 
@@ -150,7 +150,7 @@ En la API, las rutas se montan con el prefijo: `app.use('/api/productos', produc
 |---|---|---|---|
 | GET | `/api/usuarios` | todos (sin login) | 200 |
 | POST | `/api/login` | todos (sin login) | 200, 400, 404 |
-| GET | `/api/productos?cooperativaId=1&pagina=1` | todos | 200, 400 |
+| GET | `/api/productos?cooperativaId=1&pagina=1&buscar=cayote` | todos | 200, 400 |
 | GET | `/api/productos/:id` | todos | 200, 404 |
 | POST | `/api/productos` | cooperativa | 201, 400, 401, 403 |
 | PUT | `/api/productos/:id` | cooperativa (dueña) | 200, 400, 401, 403, 404 |
@@ -182,8 +182,8 @@ En la API, las rutas se montan con el prefijo: `app.use('/api/productos', produc
 ```
 El front guarda el usuario (en Redux) y desde ahí manda `X-Usuario-Id: 1`.
 
-#### `GET /api/productos?cooperativaId=1&pagina=1`
-Devuelve solo `activo = true`, filtrado por `cooperativaId` (**obligatorio**) y paginado de a 20 resultados (`pagina` opcional, por defecto `1`).
+#### `GET /api/productos?cooperativaId=1&pagina=1&buscar=cayote`
+Devuelve solo `activo = true`, filtrado por `cooperativaId` (**obligatorio**) y paginado de a 20 resultados (`pagina` opcional, por defecto `1`). `buscar` es opcional, busca coincidencias parciales en el nombre sin distinguir mayúsculas/minúsculas, se recortan espacios y admite hasta 100 caracteres. Si está vacío, no filtra.
 ```json
 // 200
 [
@@ -192,6 +192,7 @@ Devuelve solo `activo = true`, filtrado por `cooperativaId` (**obligatorio**) y 
 // 400
 { "error": "cooperativaId es obligatorio" }
 ```
+Si `buscar` no es texto o supera los 100 caracteres, responde `400` con `{ "error": "buscar inválido" }`.
 
 #### `POST /api/productos` (cooperativa)
 La `cooperativaId` sale del usuario logueado, **no del body**.
