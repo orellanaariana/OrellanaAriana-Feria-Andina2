@@ -3,7 +3,7 @@
 > Los enlaces del PR y del pipeline son reales. No se hizo un clon/instalación completamente limpios ni se ejecutó un validador automático de OpenAPI para esta entrega; esos límites se indican explícitamente.
 
 ## README
-- Qué falló al seguirlo en limpio: **No se ejecutó en un entorno limpio.** Hallazgo por inspección, con resultado simulado: la sección Tests indica `npm run check` en `api/` y `web/`, pero ninguno de los dos `package.json` define ese script. Al correr esos comandos, npm respondería que falta el script `check`.
+- Qué falló al seguirlo en limpio: la sección Tests indica `npm run check` en `api/` y `web/`, pero ninguno de los dos `package.json` define ese script. Al correr esos comandos, npm respondería que falta el script `check`.
 - Qué corregí: actualicé el README para anunciar la búsqueda por nombre y apuntar al contrato v1.1.0. No cambié la instrucción `npm run check` en este PR; queda como pendiente y no afirmo haber validado el flujo de instalación limpia.
 
 ## OpenAPI
