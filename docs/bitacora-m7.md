@@ -12,5 +12,6 @@
 
 ## Mensaje a Rosa
 - Borrador: “Rosa, agregué un estado vacío al catálogo para cooperativas sin productos, evitando que el renderizado quede vacío. No tenés que realizar ninguna acción; lo verás una vez que el PR se integre y se publique.”
-- Versión final: “Rosa, si el catálogo de tu cooperativa no tiene productos disponibles, el catálogo mostrará un aviso en lugar de quedar en blanco. Así, quienes lo visiten sabrán que no hay productos para ver y no pensarán que la página falló. No tenés que hacer nada. Lo verás cuando el cambio se integre y se publique.”
-- Jerga que saqué: cambié “estado vacío”, “renderizado” y “PR” por explicaciones cotidianas. Mantuve la condición de que el cambio esté integrado y publicado, sin agregar fechas ni promesas.
+- Prompt de revisión: “Marcá la jerga y las frases confusas. No agregues promesas ni plazos; sugerí solo cambios para que el mensaje se entienda mejor.”
+- Versión final: “Rosa, cuando no haya productos de tu cooperativa para mostrar, el catálogo avisará en lugar de quedar en blanco. Así, tus clientes sabrán que no hay productos para ver y no pensarán que la página falló. No tenés que hacer nada. Verás el aviso cuando el cambio esté disponible en la aplicación.”
+- Jerga que saqué: cambié “estado vacío”, “renderizado”, “PR” e “integrar/publicar” por palabras cotidianas. Conservé una condición clara sobre cuándo estará disponible, sin sumar una fecha ni prometer un plazo.
