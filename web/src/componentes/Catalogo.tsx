@@ -40,6 +40,9 @@ export default function Catalogo({ alIrAlCarrito }: { alIrAlCarrito: () => void 
       {aviso && <p className={estilos.aviso}>{aviso}</p>}
       {error && <p className={estilos.error}>{error}</p>}
       {cargando && lista.length === 0 && <p className={estilos.suave}>Cargando…</p>}
+      {!cargando && !error && lista.length === 0 && (
+        <p className={estilos.suave} role="status">No hay productos para mostrar.</p>
+      )}
       <div className={estilos.grilla}>
         {lista.map((p) => {
           const enCarrito = items.find((i) => i.producto.id === p.id)?.cantidad ?? 0;
