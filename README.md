@@ -8,6 +8,28 @@ Aplicación web para que las cooperativas de productores y artesanos de la Quebr
 - **Comprador:** ver el catálogo, armar un carrito (de una sola cooperativa), confirmar el pedido y ver sus pedidos.
 - **Cooperativa:** alta, edición y baja de productos con stock; ver sus pedidos y pasarlos de `recibido` → `preparado` → `entregado`; ver ventas por producto y por mes.
 
+## Presentación
+
+### El problema
+Las cooperativas de productores y artesanos de la Quebrada y la Puna necesitan una forma simple de publicar su catálogo, recibir pedidos y consultar sus ventas. Feria Andina reúne esos flujos en una aplicación web.
+
+### Mi rol
+En el proyecto integrador desarrollé la base de datos PostgreSQL, rutas de la API en TypeScript y reglas de pedidos y stock. El trabajo se hizo en equipo con un contrato de API acordado antes de implementar en paralelo.
+
+### Una decisión técnica
+El servidor calcula el total con los precios de la base y crea el pedido mientras descuenta el stock en una transacción. Así no se confía en importes enviados por el cliente y, si falta stock, la operación no deja descuentos parciales.
+
+### Cómo usamos la IA
+Usamos IA para proponer el contrato y generar borradores de código, pruebas y documentación. El equipo revisó y ajustó las propuestas, tomó las decisiones de alcance y verificó el resultado con pruebas, revisión de código, CI y un recorrido completo del pedido.
+
+### Impacto
+- El flujo de compra y gestión de pedidos se probó de punta a punta; el CI quedó verde en el primer push, en 31 segundos.
+- En las tareas con tiempos registrados, el equipo estimó 2 h 50 min con IA frente a 21 h 50 min sin IA: cerca de 19 horas ahorradas (87 %). Es una estimación del equipo, no una medición de producción.
+
+### Demo y enlaces
+- Código fuente: [Repositorio de Feria Andina](https://github.com/orellanaariana/OrellanaAriana-Feria-Andina2)
+- Video pitch: https://drive.google.com/file/d/1rzKBaKe2R-Yfln5x675F1gjPGarcISQ5/view?usp=sharing
+
 ## Stack
 
 | Parte | Tecnología |
